@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parkinson Binary Detector</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Parkinson's Speech Binary Detector</h1>
+      <p class="muted">
+        Demo UI only (not a medical device). Upload an audio sample or record one, then the model will output
+        <code>PD</code> (Parkinson's) vs <code>HC</code> (Healthy).
+      </p>
+
+      <section class="card">
+        <h2>Upload audio</h2>
+        <input
+          id="fileInput"
+          type="file"
+          accept="audio/*"
+        />
+        <button id="btnUploadPredict" class="primary" type="button">Predict from upload</button>
+        <p class="muted small">Tip: WAV works best for decoding.</p>
+      </section>
+
+      <section class="card">
+        <h2>Record audio</h2>
+        <div class="row">
+          <button id="btnRecordStart" class="primary" type="button">Start recording</button>
+          <button id="btnRecordStop" type="button" disabled>Stop & Predict</button>
+        </div>
+        <p class="muted small">Recording is converted to WAV in the browser.</p>
+      </section>
+
+      <section class="card">
+        <h2>Labeled demo samples (for testing)</h2>
+        <div class="row">
+          <button id="btnSampleHC" type="button">Use HC demo</button>
+          <button id="btnSamplePD" type="button">Use PD demo</button>
+        </div>
+        <p class="muted small">
+          These are synthetic demo clips to test the pipeline (they are not real clinical recordings).
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <div id="status" class="status">No prediction yet.</div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
